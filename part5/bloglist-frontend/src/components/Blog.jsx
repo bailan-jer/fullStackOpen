@@ -33,7 +33,7 @@ const Blog = ({ blog, deleteBlog, user, incrementLike }) => {
             <div>
                 {blog.url}
                 <br />
-                {blog.likes} <button onClick={onLikeClicked}>Like</button>
+                <span data-testid = "no-likes">{blog.likes}</span> <button onClick={onLikeClicked}>Like</button>
                 <br />
                 {blog.user.name}
                 <br />
