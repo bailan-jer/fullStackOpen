@@ -24,15 +24,20 @@ const createBlog = async (page, title, author, url) => {
 	await createButton.click()
 }
 
+const expandBlogDetail = async (blogDiv) =>  {
+	const expandBlogDetailButton = blogDiv.getByRole("button", { name: "show" })
+	await expandBlogDetailButton.click()
+}
+
 const likeBlog = async (page, title) => {
-	const expandBlogDetailButton = page.getByRole("button", { name: "show" })
+	const blogDiv = page.getByText(title)
 	const likeButton = page.getByRole("button", { name: "like" })
 	const likeLocator = page.getByTestId("no-likes")
 
-	await expandBlogDetailButton.click()
+	await expandBlogDetail(blogDiv)
 	const originalLike = await likeLocator.innerText()
 	await likeButton.click()
 	await expect(likeLocator).toHaveText(`${Number(originalLike) + 1}`)
 }
 
-module.exports = { loginWith, createBlog, likeBlog }
+module.exports = { loginWith, createBlog, likeBlog, expandBlogDetail }
