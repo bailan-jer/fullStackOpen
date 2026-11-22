@@ -3,11 +3,17 @@ const { beforeEach, describe } = test
 const { loginWith, createBlog, likeBlog, expandBlogDetail } = require("./helpers")
 
 const TESTING_USER = {
-			username: "mlukkai",
-			name: "mlukkai salainen",
-			password: "salainen"
-		}
-		
+	username: "mlukkai",
+	name: "mlukkai salainen",
+	password: "salainen"
+}
+
+const TESTING_BLOG = {
+	title: "testing blog",
+	author: "creator itself",
+	url: "http://bailan-jer.com",
+}
+	
 describe("Blog app", () => {
 	beforeEach(async ({ page, request }) => {
 		await request.post("/api/testing/reset")
@@ -35,12 +41,6 @@ describe("Blog app", () => {
 	})
 	
 	describe("when logged in", () => {
-		const TESTING_BLOG = {
-			title: "testing blog",
-			author: "creator itself",
-			url: "http://bailan-jer.com",
-		}
-
 		beforeEach(async ({ page }) => {
 			await loginWith(page, TESTING_USER.username, TESTING_USER.password)
 			await expect(page.getByText(`${TESTING_USER.username} logged in`)).toBeVisible()
@@ -73,6 +73,33 @@ describe("Blog app", () => {
 				await deleteButton.click()
 				await expect(page.getByText(`${TESTING_BLOG.title} ${TESTING_BLOG.author}`, { exact: true })).toHaveCount(0)
 			})
+		})
+	})
+
+	describe("when multiple users and blogs exist", () => {
+		const ANOTHER_USER = {
+			username: "user 2",
+			name: "testing user 2",
+			password: "123456",
+		}
+
+		beforeEach(async ({ page, request }) => {
+			await request.post("/api/users", { data: ANOTHER_USER })
+			await loginWith(page, TESTING_USER.username, TESTING_USER.password)
+			await createBlog(page, TESTING_BLOG.title, TESTING_BLOG.author, TESTING_BLOG.url)
+			await expect(page.getByText(`${TESTING_BLOG.title} ${TESTING_BLOG.author}`)).toBeVisible()
+
+			const logoutButton = page.getByRole("button", { name: "logout" })
+			await logoutButton.click()
+		})
+
+		test("only the user of the blog can delete it", async ({ page }) => {
+			await loginWith(page, ANOTHER_USER.username, ANOTHER_USER.password)
+			const blogDiv = page.getByText(`${TESTING_BLOG.title} ${TESTING_BLOG.author}`)
+			const deleteButton = blogDiv.getByRole("button", { name: "delete" })
+
+			await expandBlogDetail(blogDiv)
+			expect(deleteButton).toHaveCount(0)
 		})
 	})
 })
