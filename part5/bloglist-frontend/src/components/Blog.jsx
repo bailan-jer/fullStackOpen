@@ -53,8 +53,8 @@ const Blog = ({ blog, deleteBlog, user, incrementLike }) => {
                 >
                     {detailsVisible ? "hide" : "show"}
                 </button>
+                {detail()}
             </div>
-            {detail()}
         </div>
     )
 }
