@@ -1,5 +1,38 @@
 const { expect } = require("@playwright/test")
 
+const initialBlogs = [
+    {
+        title: "React patterns",
+        author: "Michael Chan",
+        url: "https://reactpatterns.com/",
+    },
+    {
+        title: "Go To Statement Considered Harmful",
+        author: "Edsger W. Dijkstra",
+        url: "http://www.u.arizona.edu/~rubinson/copyright_violations/Go_To_Considered_Harmful.html",
+    },
+    {
+        title: "Canonical string reduction",
+        author: "Edsger W. Dijkstra",
+        url: "http://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD808.html",
+    },
+    {
+        title: "First class tests",
+        author: "Robert C. Martin",
+        url: "http://blog.cleancoder.com/uncle-bob/2017/05/05/TestDefinitions.htmll",
+    },
+    {
+        title: "TDD harms architecture",
+        author: "Robert C. Martin",
+        url: "http://blog.cleancoder.com/uncle-bob/2017/03/03/TDD-Harms-Architecture.html",
+    },
+    {
+        title: "Type wars",
+        author: "Robert C. Martin",
+        url: "http://blog.cleancoder.com/uncle-bob/2016/05/01/TypeWars.html",
+    },
+]
+
 const loginWith = async (page, username, password) => {
 	const usernameField = page.getByLabel("username")
 	const passwordField = page.getByLabel("password")
@@ -22,11 +55,16 @@ const createBlog = async (page, title, author, url) => {
 	await authorField.fill(author)
 	await urlField.fill(url)
 	await createButton.click()
+    await expect(page.getByText(`${title} ${author}`)).toBeVisible()
 }
 
 const expandBlogDetail = async (blogDiv) =>  {
 	const expandBlogDetailButton = blogDiv.getByRole("button", { name: "show" })
 	await expandBlogDetailButton.click()
+}
+
+const createUser = async (request, user) => {
+	await request.post("/api/users", { data: user })
 }
 
 const likeBlog = async (page, title) => {
@@ -40,4 +78,4 @@ const likeBlog = async (page, title) => {
 	await expect(likeLocator).toHaveText(`${Number(originalLike) + 1}`)
 }
 
-module.exports = { loginWith, createBlog, likeBlog, expandBlogDetail }
+module.exports = { loginWith, createBlog, likeBlog, expandBlogDetail, initialBlogs, createUser }

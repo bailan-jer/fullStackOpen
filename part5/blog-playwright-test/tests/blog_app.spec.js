@@ -1,6 +1,6 @@
 const { test, expect } = require("@playwright/test")
 const { beforeEach, describe } = test
-const { loginWith, createBlog, likeBlog, expandBlogDetail } = require("./helpers")
+const { loginWith, createBlog, likeBlog, expandBlogDetail, initialBlogs, createUser } = require("./helpers")
 
 const TESTING_USER = {
 	username: "mlukkai",
@@ -48,13 +48,11 @@ describe("Blog app", () => {
 
 		test("a new blog can be created", async ({ page }) => {
 			await createBlog(page, TESTING_BLOG.title, TESTING_BLOG.author, TESTING_BLOG.url)
-			await expect(page.getByText(`${TESTING_BLOG.title} ${TESTING_BLOG.author}`)).toBeVisible()
 		})
 
 		describe("when a blog exists", () => {
 			beforeEach(async ({ page }) => {
 				await createBlog(page, TESTING_BLOG.title, TESTING_BLOG.author, TESTING_BLOG.url)
-				await expect(page.getByText(`${TESTING_BLOG.title} ${TESTING_BLOG.author}`)).toBeVisible()
 			})
 
 			test("the blog can be liked", async ({ page }) => {	
@@ -84,23 +82,34 @@ describe("Blog app", () => {
 		}
 
 		beforeEach(async ({ page, request }) => {
-			await request.post("/api/users", { data: ANOTHER_USER })
+			await createUser(request, ANOTHER_USER) 
+
 			await loginWith(page, TESTING_USER.username, TESTING_USER.password)
+			await expect(page.getByText(`${TESTING_USER.username} logged in`)).toBeVisible()
 			await createBlog(page, TESTING_BLOG.title, TESTING_BLOG.author, TESTING_BLOG.url)
-			await expect(page.getByText(`${TESTING_BLOG.title} ${TESTING_BLOG.author}`)).toBeVisible()
+			await createBlog(page, initialBlogs[0].title, initialBlogs[0].author, initialBlogs[0].url)
+			await createBlog(page, initialBlogs[1].title, initialBlogs[1].author, initialBlogs[1].url)
+			await createBlog(page, initialBlogs[2].title, initialBlogs[2].author, initialBlogs[2].url)
 
 			const logoutButton = page.getByRole("button", { name: "logout" })
 			await logoutButton.click()
+
+			await loginWith(page, ANOTHER_USER.username, ANOTHER_USER.password)
+			await expect(page.getByText(`${ANOTHER_USER.username} logged in`)).toBeVisible()
+			await createBlog(page, initialBlogs[3].title, initialBlogs[3].author, initialBlogs[3].url)
+			await createBlog(page, initialBlogs[4].title, initialBlogs[4].author, initialBlogs[4].url)
+			await createBlog(page, initialBlogs[5].title, initialBlogs[5].author, initialBlogs[5].url)
 		})
 
 		test("only the user of the blog can delete it", async ({ page }) => {
-			await loginWith(page, ANOTHER_USER.username, ANOTHER_USER.password)
 			const blogDiv = page.getByText(`${TESTING_BLOG.title} ${TESTING_BLOG.author}`)
 			const deleteButton = blogDiv.getByRole("button", { name: "delete" })
 
 			await expandBlogDetail(blogDiv)
 			expect(deleteButton).toHaveCount(0)
 		})
+
+		// test("blogs are arranged in order of like")
 	})
 })
 
