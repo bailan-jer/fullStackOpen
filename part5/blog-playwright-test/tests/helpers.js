@@ -59,6 +59,9 @@ const createBlog = async (page, title, author, url) => {
 }
 
 const expandBlogDetail = async (blogDiv) =>  {
+    if (await blogDiv.getByRole("button", { name: "hide" }).isVisible()) {
+        return
+    }
 	const expandBlogDetailButton = blogDiv.getByRole("button", { name: "show" })
 	await expandBlogDetailButton.click()
 }
@@ -69,8 +72,8 @@ const createUser = async (request, user) => {
 
 const likeBlog = async (page, title) => {
 	const blogDiv = page.getByText(title)
-	const likeButton = page.getByRole("button", { name: "like" })
-	const likeLocator = page.getByTestId("no-likes")
+	const likeButton = blogDiv.getByRole("button", { name: "like" })
+	const likeLocator = blogDiv.getByTestId("no-likes")
 
 	await expandBlogDetail(blogDiv)
 	const originalLike = await likeLocator.innerText()

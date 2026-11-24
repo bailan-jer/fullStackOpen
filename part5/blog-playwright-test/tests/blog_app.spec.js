@@ -109,7 +109,15 @@ describe("Blog app", () => {
 			expect(deleteButton).toHaveCount(0)
 		})
 
-		// test("blogs are arranged in order of like")
+		test("blogs are arranged in order of like", async ({ page }) => {
+			const expandBlogDetailButton = page.getByText("hide", { exact: true }).or(page.getByText("show", { exact: true, }))
+			const allBlogDiv = await expandBlogDetailButton.locator("..").all()
+			for await (const blogDiv of allBlogDiv) {
+				await expandBlogDetail(blogDiv)
+			}
+			await likeBlog(page, initialBlogs[5].title)
+			await expect(page.getByTestId("no-likes").first()).toHaveText("1")
+		})
 	})
 })
 
