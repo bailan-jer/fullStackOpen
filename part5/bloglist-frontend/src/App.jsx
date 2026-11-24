@@ -71,7 +71,7 @@ const App = () => {
         const orderBlogs = () => lodash.orderBy(
             blogs.map(b => b.id === blog.id ? blog : b),
             ["likes"],
-            ["asc"]
+            ["desc"]
         )
 
         setBlogs(orderBlogs())
