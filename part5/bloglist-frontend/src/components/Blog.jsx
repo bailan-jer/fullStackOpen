@@ -44,17 +44,15 @@ const Blog = ({ blog, deleteBlog, user, incrementLike }) => {
 
     return (
         <div style={blogStyle}>
-            <div>
-                {blog.title} {blog.author}
-                <button
-                    onClick={() => {
-                        setDetailVisible(!detailsVisible)
-                    }}
-                >
-                    {detailsVisible ? "hide" : "show"}
-                </button>
-                {detail()}
-            </div>
+            {blog.title} {blog.author}
+            <button
+                onClick={() => {
+                    setDetailVisible(!detailsVisible)
+                }}
+            >
+                {detailsVisible ? "hide" : "show"}
+            </button>
+            {detail()}
         </div>
     )
 }
