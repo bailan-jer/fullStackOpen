@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect } from "react"
 import Blogs from "./components/Blogs"
 import Login from "./components/Login"
 import blogService from "./services/blogs"
@@ -21,7 +21,6 @@ const App = () => {
         message: null,
         error: true,
     })
-    const blogFormRef = useRef()
     const navigate = useNavigate()
     const match = useMatch("/blogs/:id")
     const blog = match
@@ -66,8 +65,8 @@ const App = () => {
                 message: `a new blog ${createdBlog.title} by ${createdBlog.author} added`,
                 error: false,
             })
-            blogFormRef.current.toggleVisibility()
-        } catch {
+        } catch (error) {
+            console.log(error.message)
             notify({
                 message: "error when creating new blog",
                 error: true,
@@ -143,6 +142,9 @@ const App = () => {
                             user={user}
                             blog={blog}
                         />
+                    } />
+                    <Route path="/create" element={
+                        <BlogForm createBlog={createBlog} />
                     } />
                 </Routes>
             </div>

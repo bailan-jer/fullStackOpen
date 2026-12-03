@@ -1,59 +1,65 @@
+import { useNavigate } from "react-router-dom";
+
 const Blog = ({ blog, deleteBlog, user, incrementLike }) => {
-    if (!blog) return null
+    const navigate = useNavigate();
+    if (!blog) return null;
     const blogStyle = {
         paddingTop: 10,
         paddingLeft: 2,
         marginBottom: 5,
-    }
+    };
 
     const onDelete = async () => {
-        deleteBlog(blog)
-    }
+        deleteBlog(blog);
+        navigate("/blogs");
+    };
 
     const onLikeClicked = async () => {
         await incrementLike({
             ...blog,
             likes: blog.likes + 1,
             user: blog.user.id,
-        })
-   }
+        });
+    };
 
     const deleteButtonStyle = {
         backgroundColor: "#757de8",
-    }
+    };
 
     const detail = () => {
         if (!user) {
             return (
                 <div>
+                    <h2>{blog.author}: {blog.title}</h2>
                     {blog.url}
                     <br />
-                    <span data-testid = "no-likes">{blog.likes}</span> <button onClick={onLikeClicked}>Like</button>
+                    <span data-testid="no-likes">{blog.likes}</span>
                     <br />
-                    {blog.user.name}
+                    Added by {blog.user.name}
                     <br />
                 </div>
-            )
+            );
         }
         return (
             <div>
+                <h2>{blog.author}: {blog.title}</h2>
                 {blog.url}
                 <br />
-                <span data-testid = "no-likes">{blog.likes}</span> <button onClick={onLikeClicked}>Like</button>
+                <span data-testid="no-likes">{blog.likes}</span>{" "}
+                <button onClick={onLikeClicked}>Like</button>
                 <br />
-                {blog.user.name}
+                Added by {blog.user.name}
                 <br />
-                { user.id === blog.user.id ? <button style = {deleteButtonStyle} onClick = { onDelete }>delete</button> : null}
+                {user.id === blog.user.id ? (
+                    <button style={deleteButtonStyle} onClick={onDelete}>
+                        delete
+                    </button>
+                ) : null}
             </div>
-        )
-    }
+        );
+    };
 
-    return (
-        <div style={blogStyle}>
-            {blog.title} {blog.author}
-            {detail()}
-        </div>
-    )
-}
+    return <div style={blogStyle}>{detail()}</div>;
+};
 
-export default Blog
+export default Blog;
