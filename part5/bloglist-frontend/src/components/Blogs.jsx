@@ -1,18 +1,14 @@
-import Blog from "./Blog"
+import { Link } from "react-router-dom"
 
-const Blogs = ({ blogs, user, incrementLike, deleteBlog }) => {
+const Blogs = ({ blogs }) => {
     return (
-        <div>
+        <ul>
             {blogs.map((b) => (
-                <Blog
-                    key={b.id}
-                    blog={b}
-                    deleteBlog={ deleteBlog }
-                    user = {user}
-                    incrementLike = { incrementLike }
-                />
+                <li key={b.id}>
+                    <Link to={`/blogs/${b.id}`}>{b.title}</Link>
+                </li>
             ))}
-        </div>
+        </ul>
     )
 }
 

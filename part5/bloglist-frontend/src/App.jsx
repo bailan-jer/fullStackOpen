@@ -8,10 +8,11 @@ import BlogForm from "./components/BlogForm"
 import lodash from "lodash"
 import {
     Routes, Route,
-    useNavigate
+    useNavigate, useMatch
 } from "react-router-dom"
 import NavBar from "./components/NavBar"
 import Header from "./components/Header"
+import Blog from "./components/Blog";
 
 const App = () => {
     const [blogs, setBlogs] = useState([])
@@ -22,6 +23,10 @@ const App = () => {
     })
     const blogFormRef = useRef()
     const navigate = useNavigate()
+    const match = useMatch("/blogs/:id")
+    const blog = match
+        ? blogs.find(b => b.id === match.params.id)
+        : null
 
     const getAllBlogs = () => {
         useEffect(() => {
@@ -75,14 +80,20 @@ const App = () => {
     }
 
     const incrementLike = async (blog) => {
-        blog = await blogService.update(blog, blog.id)
-        const orderBlogs = () => lodash.orderBy(
-            blogs.map(b => b.id === blog.id ? blog : b),
-            ["likes"],
-            ["desc"]
-        )
-
-        setBlogs(orderBlogs())
+        try {
+            blog = await blogService.update(blog, blog.id)
+            const orderBlogs = () => lodash.orderBy(
+                blogs.map(b => b.id === blog.id ? blog : b),
+                ["likes"],
+                ["desc"]
+            )
+            setBlogs(orderBlogs())
+        } catch {
+            notify({
+                message: "Please login to like",
+                error: true,
+            })
+        }
     }
 
     const deleteBlog = async (blog) => {
@@ -98,38 +109,6 @@ const App = () => {
     }
 
     const renderScreen = () => {
-        // if (loggedIn()) {
-        //     return (
-        //         <div>
-        //             <NavBar user={user} onLogout={onLogout} />
-        //             <Notification notification = { notification } />
-        //
-        //             <h2>Blogs</h2>
-        //             <p>
-        //                 { user.username } logged in
-        //                 <button onClick = { onLogout }>logout</button>
-        //             </p>
-        //
-        //             <Toggleable buttonLabel = "create new blog" ref = { blogFormRef} >
-        //                 <BlogForm createBlog = { createBlog } />
-        //             </Toggleable>
-        //
-        //             <Blogs blogs = { blogs } incrementLike = { incrementLike } deleteBlog = { deleteBlog } setBlogs = { setBlogs } user = { user } />
-        //         </div>
-        //     )
-        //
-        // } else {
-        //     return (
-        //         <div>
-        //             <Notification notification = { notification } />
-        //
-        //             <Login
-        //                 notify = { notify }
-        //                 setUser = { setUser }
-        //             />
-        //         </div>
-        //     )
-        // }
         return (
             <div>
                 <Notification notification={notification} />
@@ -141,9 +120,6 @@ const App = () => {
                             <Header title="Blogs" />
                             <Blogs
                                 blogs={blogs}
-                                user={user}
-                                incrementLike={incrementLike}
-                                deleteBlog={deleteBlog}
                             /> 
                         </div>
                     } />
@@ -157,12 +133,16 @@ const App = () => {
                         <div>
                             <Header title="Blogs" />
                             <Blogs
-                                blogs={blogs}
-                                user={user}
-                                incrementLike={incrementLike}
-                                deleteBlog={deleteBlog}
-                            />
+                                blogs={blogs} />
                         </div>
+                    } />
+                    <Route path="/blogs/:id" element={
+                        <Blog
+                            deleteBlog={deleteBlog}
+                            incrementLike={incrementLike}
+                            user={user}
+                            blog={blog}
+                        />
                     } />
                 </Routes>
             </div>

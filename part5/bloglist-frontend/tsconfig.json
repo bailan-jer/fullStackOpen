@@ -1,5 +1,5 @@
 {
-    "extends": "C:/Users/soon hong/AppData/Local/nvim/tsconfig.base.json",
+   "extends": "C:/Users/soon hong/AppData/Local/nvim/tsconfig.base.json",
 	"compilerOptions": {
 		"allowJs": true,
 		"checkJs": false,

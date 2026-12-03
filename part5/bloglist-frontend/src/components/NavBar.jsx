@@ -14,7 +14,7 @@ const NavBar = ({ user, onLogout }) => {
 	}
 	return (
 		<div>
-			<Link to="/blogs">blogs</Link>
+			<Link to="/blogs" style={padding}>blogs</Link>
 			<button onClick={onLogout}>logout</button>
 		</div>
 	)

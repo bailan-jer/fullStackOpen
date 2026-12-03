@@ -82,29 +82,25 @@ blogsRouter.put("/:id", userExtractor, async (request, response) => {
     }
 
     const blogId = request.params.id;
+    const requestUser = request.user
     const blog = await Blog.findById(blogId);
     if (!blog) {
         return response.status(404).json({ error: "Blog not found" });
     }
-    const creatorId = blog.user.toString();
-    const requestUser = request.user;
     if (!requestUser) {
         return response.status(401).json({ error: "Token invalid" });
     }
-    if (creatorId != requestUser._id.toString()) {
-        const { likes, user: newCreatorId, ...body } = request.body;
+    const creatorId = blog.user.toString();
+    const { likes, user, ...body } = request.body;
+    if (creatorId !== requestUser) {
         const {
             likes: originalLikes,
-            id,
-            user: originalCreatorId,
+            user: originalUser,
             ...originalBody
         } = blog.toJSON();
-        if (
-            !lodash.isEqual(body, originalBody) ||
-            creatorId !== originalCreatorId.toString()
-        ) {
+        if (!lodash.isEqual(body, originalBody) || user !== originalUser.toString()) {
             return response
-                .status(400)
+                .status(401)
                 .json({ error: "not creator of this blog" });
         }
     }

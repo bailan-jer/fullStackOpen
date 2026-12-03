@@ -1,13 +1,8 @@
-import { useState } from "react"
-
 const Blog = ({ blog, deleteBlog, user, incrementLike }) => {
-    const [detailsVisible, setDetailVisible] = useState(false)
-
+    if (!blog) return null
     const blogStyle = {
         paddingTop: 10,
         paddingLeft: 2,
-        border: "solid",
-        borderWidth: 1,
         marginBottom: 5,
     }
 
@@ -28,7 +23,18 @@ const Blog = ({ blog, deleteBlog, user, incrementLike }) => {
     }
 
     const detail = () => {
-        if (!detailsVisible) return null
+        if (!user) {
+            return (
+                <div>
+                    {blog.url}
+                    <br />
+                    <span data-testid = "no-likes">{blog.likes}</span> <button onClick={onLikeClicked}>Like</button>
+                    <br />
+                    {blog.user.name}
+                    <br />
+                </div>
+            )
+        }
         return (
             <div>
                 {blog.url}
@@ -45,13 +51,6 @@ const Blog = ({ blog, deleteBlog, user, incrementLike }) => {
     return (
         <div style={blogStyle}>
             {blog.title} {blog.author}
-            <button
-                onClick={() => {
-                    setDetailVisible(!detailsVisible)
-                }}
-            >
-                {detailsVisible ? "hide" : "show"}
-            </button>
             {detail()}
         </div>
     )
