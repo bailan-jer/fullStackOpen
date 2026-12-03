@@ -6,6 +6,12 @@ import Notification from "./components/Notification"
 import Toggleable from "./components/Toggleable"
 import BlogForm from "./components/BlogForm"
 import lodash from "lodash"
+import {
+    Routes, Route,
+    useNavigate
+} from "react-router-dom"
+import NavBar from "./components/NavBar"
+import Header from "./components/Header"
 
 const App = () => {
     const [blogs, setBlogs] = useState([])
@@ -15,6 +21,7 @@ const App = () => {
         error: true,
     })
     const blogFormRef = useRef()
+    const navigate = useNavigate()
 
     const getAllBlogs = () => {
         useEffect(() => {
@@ -36,6 +43,7 @@ const App = () => {
     const onLogout = () => {
         window.localStorage.removeItem("loggedBlogappUser")
         setUser(null)
+        navigate("/blogs")
     }
 
     const notify = (aMessage) => {
@@ -90,36 +98,75 @@ const App = () => {
     }
 
     const renderScreen = () => {
-        if (loggedIn()) {
-            return (
-                <div>
-                    <Notification notification = { notification } />
+        // if (loggedIn()) {
+        //     return (
+        //         <div>
+        //             <NavBar user={user} onLogout={onLogout} />
+        //             <Notification notification = { notification } />
+        //
+        //             <h2>Blogs</h2>
+        //             <p>
+        //                 { user.username } logged in
+        //                 <button onClick = { onLogout }>logout</button>
+        //             </p>
+        //
+        //             <Toggleable buttonLabel = "create new blog" ref = { blogFormRef} >
+        //                 <BlogForm createBlog = { createBlog } />
+        //             </Toggleable>
+        //
+        //             <Blogs blogs = { blogs } incrementLike = { incrementLike } deleteBlog = { deleteBlog } setBlogs = { setBlogs } user = { user } />
+        //         </div>
+        //     )
+        //
+        // } else {
+        //     return (
+        //         <div>
+        //             <Notification notification = { notification } />
+        //
+        //             <Login
+        //                 notify = { notify }
+        //                 setUser = { setUser }
+        //             />
+        //         </div>
+        //     )
+        // }
+        return (
+            <div>
+                <Notification notification={notification} />
+                <NavBar user={user} onLogout={onLogout} />
 
-                    <h2>Blogs</h2>
-                    <p>
-                        { user.username } logged in
-                        <button onClick = { onLogout }>logout</button>
-                    </p>
-
-                    <Toggleable buttonLabel = "create new blog" ref = { blogFormRef} >
-                        <BlogForm createBlog = { createBlog } />
-                    </Toggleable>
-
-                    <Blogs blogs = { blogs } incrementLike = { incrementLike } deleteBlog = { deleteBlog } setBlogs = { setBlogs } user = { user } />
-                </div>
-            )
-            
-        } else {
-            return (
-                <div>
-                    <Notification notification = { notification } />
-                    <Login
-                        notify = { notify }
-                        setUser = { setUser }
-                    />
-                </div>
-            )
-        }
+                <Routes>
+                    <Route path="/blogs" element={
+                        <div>
+                            <Header title="Blogs" />
+                            <Blogs
+                                blogs={blogs}
+                                user={user}
+                                incrementLike={incrementLike}
+                                deleteBlog={deleteBlog}
+                            /> 
+                        </div>
+                    } />
+                    <Route path="/login" element={
+                        <Login 
+                            setUser={setUser}    
+                            notify={notify}
+                        />
+                    } />
+                    <Route path="/" element={
+                        <div>
+                            <Header title="Blogs" />
+                            <Blogs
+                                blogs={blogs}
+                                user={user}
+                                incrementLike={incrementLike}
+                                deleteBlog={deleteBlog}
+                            />
+                        </div>
+                    } />
+                </Routes>
+            </div>
+        )
     }
     
     getAllBlogs()

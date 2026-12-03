@@ -1,10 +1,12 @@
 import { useState } from "react"
 import loginService from "../services/login"
 import blogService from "../services/blogs"
+import { useNavigate } from "react-router-dom"
 
 const Login = ({ setUser, notify }) => {
     const [username, setUsername] = useState("")
     const [password, setPassword] = useState("")
+    const navigate = useNavigate()
 
     const onUsernameChange = (event) => {
         event.preventDefault()
@@ -25,6 +27,7 @@ const Login = ({ setUser, notify }) => {
             window.localStorage.setItem("loggedBlogappUser", JSON.stringify(user))
             setUsername("")
             setPassword("")
+            navigate("/blogs")
         } catch {
             notify({ message: "wrong username or password", error: true, })
         }
@@ -34,14 +37,14 @@ const Login = ({ setUser, notify }) => {
         <div>
             <h2>login to application</h2>
 
-            <form onSubmit={ onLogin }>
+            <form onSubmit={onLogin}>
                 <div>
                     <label>
                         username
                         <input
                             type="text"
                             value={username}
-                            onChange={ onUsernameChange }
+                            onChange={onUsernameChange}
                         />
                     </label>
                 </div>
@@ -51,8 +54,8 @@ const Login = ({ setUser, notify }) => {
                         password
                         <input
                             type="password"
-                            value={ password }
-                            onChange={ onPasswordChange }
+                            value={password}
+                            onChange={onPasswordChange}
                         />
                     </label>
                 </div>
