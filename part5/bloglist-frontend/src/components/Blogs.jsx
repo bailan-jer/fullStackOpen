@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom"
+import { Link } from "react-router-dom";
 
 const Blogs = ({ blogs }) => {
     return (
@@ -9,7 +9,7 @@ const Blogs = ({ blogs }) => {
                 </li>
             ))}
         </ul>
-    )
-}
+    );
+};
 
-export default Blogs
+export default Blogs;

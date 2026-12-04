@@ -1,7 +1,7 @@
-import js from "@eslint/js"
-import globals from "globals"
-import reactHooks from "eslint-plugin-react-hooks"
-import reactRefresh from "eslint-plugin-react-refresh"
+import js from "@eslint/js";
+import globals from "globals";
+import reactHooks from "eslint-plugin-react-hooks";
+import reactRefresh from "eslint-plugin-react-refresh";
 
 export default [
     { ignores: ["dist"] },
@@ -32,13 +32,13 @@ export default [
                 { allowConstantExport: true },
             ],
             "linebreak-style": ["error", "windows"],
-            "quotes": ["error", "double"],
-            "semi": ["error", "never"],
-            "eqeqeq": "error",
+            quotes: ["error", "double"],
+            semi: ["error", "never"],
+            eqeqeq: "error",
             "no-trailing-spaces": "error",
             "object-curly-spacing": ["error", "always"],
             "arrow-spacing": ["error", { before: true, after: true }],
             "no-console": "off",
         },
     },
-]
+];

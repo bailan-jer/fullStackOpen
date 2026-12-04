@@ -1,20 +1,20 @@
-import { useState } from "react"
-import { useNavigate } from "react-router-dom"
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const BlogForm = ({ createBlog }) => {
-    const [title, setTitle] = useState("")
-    const [author, setAuthor] = useState("")
-    const [url, setUrl] = useState("")
-    const navigate = useNavigate()
+    const [title, setTitle] = useState("");
+    const [author, setAuthor] = useState("");
+    const [url, setUrl] = useState("");
+    const navigate = useNavigate();
 
     const onCreate = async (event) => {
-        event.preventDefault()
-        setTitle("")
-        setAuthor("")
-        setUrl("")
-        await createBlog({ title, author, url })
-        navigate("/blogs")     
-    }
+        event.preventDefault();
+        setTitle("");
+        setAuthor("");
+        setUrl("");
+        await createBlog({ title, author, url });
+        navigate("/blogs");
+    };
 
     return (
         <div>
@@ -56,7 +56,7 @@ const BlogForm = ({ createBlog }) => {
                 <button type="submit">create</button>
             </form>
         </div>
-    )
-}
+    );
+};
 
-export default BlogForm
+export default BlogForm;
